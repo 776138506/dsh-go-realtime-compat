@@ -1,0 +1,41 @@
+name: Upstream compatibility
+
+on:
+  push:
+    paths:
+      - 'manifest.json'
+      - 'patches/**'
+      - 'scripts/**'
+      - '.github/workflows/upstream-compat.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '18 23 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  apply-test-remove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out compatibility layer
+        uses: actions/checkout@v6
+      - name: Check out current DSH Go main
+        uses: actions/checkout@v6
+        with:
+          repository: ccch1mneyyy/dsh-Go
+          path: official
+      - name: Use Node for bridge tests
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.22.3
+      - name: Apply compatibility layer
+        run: python scripts/compat.py apply --target official
+      - name: Run Host realtime tests
+        run: node --test official/runtime/tests/native-realtime.test.mjs official/runtime/tests/native-ws-buffer.test.mjs
+      - name: Remove compatibility layer
+        run: python scripts/compat.py remove --target official
+      - name: Verify official tree is restored
+        run: |
+          git -C official diff --quiet
+          git -C official diff --cached --quiet
