@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "name": "dsh-go-realtime-compat",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "upstream": {
     "repository": "https://github.com/ccch1mneyyy/dsh-Go",
     "appVersion": "1.9.2+1",
-    "baselineSha256": "d84860e49a5ea125495ff8e60d8151715d6f4d745777fc560692a9468dda52b0"
+    "baselineSha256": "bcb8f9a4e57c8b19e854b3478cf509d3aee1cb6ca97b296e196eced99fb5e641"
   },
   "patch": "patches/realtime.patch",
-  "patchSha256": "653b2d2295acaa5d6a00fde75148ae0d76f03306109b8f789d3a7d395cdbf86c",
+  "patchSha256": "beae0d1020690806a914944cc632e656082777fb2514cfd519b4949ece3e9331",
   "files": [
     "app/android/app/src/main/AndroidManifest.xml",
     "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/DshFlutterEngine.kt",
@@ -48,8 +48,10 @@
     "app/pubspec.yaml",
     "app/test/speech/active_realtime_call_test.dart",
     "app/test/speech/plugin_realtime_test.dart",
+    "app/test/speech/realtime_call_overlay_test.dart",
     "app/test/speech/realtime_transcript_test.dart",
     "app/test/speech/realtime_voice_call_test.dart",
+    "app/test/speech/speech_fakes.dart",
     "docs/architecture.md",
     "docs/design/native-plugins-protocol.md",
     "docs/design/voice-speech.md",

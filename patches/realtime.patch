@@ -862,7 +862,7 @@ index 8de590a814b630131151e34812daef0feef91c27..37c2b06b74a56cebcdf7a263e9256faf
                }
              }
 diff --git a/app/lib/l10n/app_en.arb b/app/lib/l10n/app_en.arb
-index c67d4dafcdfdbc03313fa7161d6738263a641d57..041198fe4478a59dceff1260aed106ffacec94ff 100644
+index c67d4dafcdfdbc03313fa7161d6738263a641d57..7be0243837dd6729f1a003f7e82ad20776617fe4 100644
 --- a/app/lib/l10n/app_en.arb
 +++ b/app/lib/l10n/app_en.arb
 @@ -7442,6 +7442,9 @@
@@ -875,13 +875,14 @@ index c67d4dafcdfdbc03313fa7161d6738263a641d57..041198fe4478a59dceff1260aed106ff
    "speechBackdropTitle": "Call background",
    "speechCallSettings": "Call settings",
    "speechCallPause": "Pause before she answers",
-@@ -7465,6 +7468,17 @@
+@@ -7465,6 +7468,18 @@
    "speechCallVisualRing": "Ring",
    "speechCallVisualMono": "Line",
    "speechCallVisualGlass": "Orb",
 +  "realtimeCallTranscriptFailed": "The call transcript wasn't saved. Check the DSH connection.",
 +  "realtimeCallMinimize": "Back to conversation",
 +  "realtimeCallResume": "Return to realtime call",
++  "realtimeCallOverlayHint": "Drag to move; tap to return to the call",
 +  "realtimeCallConnectionFailed": "Couldn't connect to the real-time service. Check the network, WSS address and model.",
 +  "realtimeCallUnauthorized": "The real-time service rejected the API key. Check or replace it.",
 +  "realtimeCallConfiguration": "The real-time service rejected the configuration. Check the protocol settings.",
@@ -894,7 +895,7 @@ index c67d4dafcdfdbc03313fa7161d6738263a641d57..041198fe4478a59dceff1260aed106ff
    "starPromptTitle": "{hours, plural, =0{I’ve kept you company in DSH Go for half an hour now~} =1{I’ve kept you company in DSH Go for an hour now~} other{I’ve kept you company in DSH Go for {hours} hours now~}}",
    "starPromptBody": "DSH Go is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!",
 diff --git a/app/lib/l10n/app_zh.arb b/app/lib/l10n/app_zh.arb
-index e31510a0128218525d929c79b60bbeda6fc4b47e..93a2f15ee002074fdf174cf60b48f2136ea19482 100644
+index e31510a0128218525d929c79b60bbeda6fc4b47e..b48f0ab089fe144c29425b4173b223a26ab8a781 100644
 --- a/app/lib/l10n/app_zh.arb
 +++ b/app/lib/l10n/app_zh.arb
 @@ -14579,6 +14579,9 @@
@@ -907,13 +908,14 @@ index e31510a0128218525d929c79b60bbeda6fc4b47e..93a2f15ee002074fdf174cf60b48f213
    "speechBackdropTitle": "通话背景",
    "speechCallSettings": "通话设置",
    "speechCallPause": "停顿多久算说完",
-@@ -14602,6 +14605,17 @@
+@@ -14602,6 +14605,18 @@
    "speechCallVisualRing": "光环",
    "speechCallVisualMono": "细线",
    "speechCallVisualGlass": "光球",
 +  "realtimeCallTranscriptFailed": "通话记录未保存，请检查 DSH 连接。",
 +  "realtimeCallMinimize": "返回会话",
 +  "realtimeCallResume": "返回实时通话",
++  "realtimeCallOverlayHint": "拖动调整位置，点击返回通话",
 +  "realtimeCallConnectionFailed": "无法连接实时通话服务，请检查网络、WSS 地址和模型名。",
 +  "realtimeCallUnauthorized": "实时服务拒绝了 API Key，请检查或更换。",
 +  "realtimeCallConfiguration": "实时服务配置未被接受，请检查协议设置。",
@@ -926,7 +928,7 @@ index e31510a0128218525d929c79b60bbeda6fc4b47e..93a2f15ee002074fdf174cf60b48f213
    "starPromptTitle": "{hours, plural, =0{本鱼已经在 DSH Go 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Go 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Go 里陪你 {hours} 个小时啦⁠~}}",
    "@starPromptTitle": {
 diff --git a/app/lib/l10n/gen/app_localizations.dart b/app/lib/l10n/gen/app_localizations.dart
-index def89fd6f2fac4af1c8427537ceaae652e88c79e..c7978668b07dc528f0e3bec13bad5ba73ef6c5f5 100644
+index def89fd6f2fac4af1c8427537ceaae652e88c79e..b776bb5904eda3359d563a8fc29bab25f30d48c5 100644
 --- a/app/lib/l10n/gen/app_localizations.dart
 +++ b/app/lib/l10n/gen/app_localizations.dart
 @@ -44766,6 +44766,24 @@ abstract class L10n {
@@ -954,7 +956,7 @@ index def89fd6f2fac4af1c8427537ceaae652e88c79e..c7978668b07dc528f0e3bec13bad5ba7
    /// No description provided for @speechBackdropTitle.
    ///
    /// In zh, this message translates to:
-@@ -44904,6 +44922,72 @@ abstract class L10n {
+@@ -44904,6 +44922,78 @@ abstract class L10n {
    /// **'光球'**
    String get speechCallVisualGlass;
  
@@ -975,6 +977,12 @@ index def89fd6f2fac4af1c8427537ceaae652e88c79e..c7978668b07dc528f0e3bec13bad5ba7
 +  /// In zh, this message translates to:
 +  /// **'返回实时通话'**
 +  String get realtimeCallResume;
++
++  /// No description provided for @realtimeCallOverlayHint.
++  ///
++  /// In zh, this message translates to:
++  /// **'拖动调整位置，点击返回通话'**
++  String get realtimeCallOverlayHint;
 +
 +  /// No description provided for @realtimeCallConnectionFailed.
 +  ///
@@ -1028,7 +1036,7 @@ index def89fd6f2fac4af1c8427537ceaae652e88c79e..c7978668b07dc528f0e3bec13bad5ba7
    ///
    /// In zh, this message translates to:
 diff --git a/app/lib/l10n/gen/app_localizations_en.dart b/app/lib/l10n/gen/app_localizations_en.dart
-index f2b787900dea8820378429476cfd45f1ce69df53..09c115ca7c0726ff65a05ab5af738978b9a9132d 100644
+index f2b787900dea8820378429476cfd45f1ce69df53..cd81fcf6a37502d5a6b5eb1ea802792e0da9db60 100644
 --- a/app/lib/l10n/gen/app_localizations_en.dart
 +++ b/app/lib/l10n/gen/app_localizations_en.dart
 @@ -25682,6 +25682,15 @@ class L10nEn extends L10n {
@@ -1047,7 +1055,7 @@ index f2b787900dea8820378429476cfd45f1ce69df53..09c115ca7c0726ff65a05ab5af738978
    @override
    String get speechBackdropTitle => 'Call background';
  
-@@ -25753,6 +25762,41 @@ class L10nEn extends L10n {
+@@ -25753,6 +25762,44 @@ class L10nEn extends L10n {
    @override
    String get speechCallVisualGlass => 'Orb';
  
@@ -1059,6 +1067,9 @@ index f2b787900dea8820378429476cfd45f1ce69df53..09c115ca7c0726ff65a05ab5af738978
 +
 +  @override
 +  String get realtimeCallResume => 'Return to realtime call';
++
++  @override
++  String get realtimeCallOverlayHint => 'Drag to move; tap to return to the call';
 +
 +  @override
 +  String get realtimeCallConnectionFailed =>
@@ -1090,7 +1101,7 @@ index f2b787900dea8820378429476cfd45f1ce69df53..09c115ca7c0726ff65a05ab5af738978
    String get speechInsecure => 'Service URL isn\'t HTTPS—won\'t send your key.';
  
 diff --git a/app/lib/l10n/gen/app_localizations_zh.dart b/app/lib/l10n/gen/app_localizations_zh.dart
-index d57849e419841d0b3e3ca37a400a0bf68055a71e..67bc7b5d8c9e9b401bad12660e0391fff579e7e2 100644
+index d57849e419841d0b3e3ca37a400a0bf68055a71e..15cd6eb878311d011c8e89b32dda6606216b5230 100644
 --- a/app/lib/l10n/gen/app_localizations_zh.dart
 +++ b/app/lib/l10n/gen/app_localizations_zh.dart
 @@ -24361,6 +24361,15 @@ class L10nZh extends L10n {
@@ -1109,7 +1120,7 @@ index d57849e419841d0b3e3ca37a400a0bf68055a71e..67bc7b5d8c9e9b401bad12660e0391ff
    @override
    String get speechBackdropTitle => '通话背景';
  
-@@ -24430,6 +24439,39 @@ class L10nZh extends L10n {
+@@ -24430,6 +24439,42 @@ class L10nZh extends L10n {
    @override
    String get speechCallVisualGlass => '光球';
  
@@ -1121,6 +1132,9 @@ index d57849e419841d0b3e3ca37a400a0bf68055a71e..67bc7b5d8c9e9b401bad12660e0391ff
 +
 +  @override
 +  String get realtimeCallResume => '返回实时通话';
++
++  @override
++  String get realtimeCallOverlayHint => '拖动调整位置，点击返回通话';
 +
 +  @override
 +  String get realtimeCallConnectionFailed => '无法连接实时通话服务，请检查网络、WSS 地址和模型名。';
@@ -1150,7 +1164,7 @@ index d57849e419841d0b3e3ca37a400a0bf68055a71e..67bc7b5d8c9e9b401bad12660e0391ff
    String get speechInsecure => '服务地址非 HTTPS，为防泄露不会发送 Key。';
  
 diff --git a/app/lib/l10n/parts/speech_en.arb b/app/lib/l10n/parts/speech_en.arb
-index a9ebc66b069bc1c40b2b3aa65029c27626e430da..aa45e40edce4d6b3e4703b7011c609e95b41374d 100644
+index a9ebc66b069bc1c40b2b3aa65029c27626e430da..b90a4ec5360dc9c38a34e10e4809a48cf6688f69 100644
 --- a/app/lib/l10n/parts/speech_en.arb
 +++ b/app/lib/l10n/parts/speech_en.arb
 @@ -113,6 +113,9 @@
@@ -1163,13 +1177,14 @@ index a9ebc66b069bc1c40b2b3aa65029c27626e430da..aa45e40edce4d6b3e4703b7011c609e9
    "speechBackdropTitle": "Call background",
    "speechCallSettings": "Call settings",
    "speechCallPause": "Pause before she answers",
-@@ -136,5 +139,16 @@
+@@ -136,5 +139,17 @@
    "speechCallVisualRing": "Ring",
    "speechCallVisualMono": "Line",
    "speechCallVisualGlass": "Orb",
 +  "realtimeCallTranscriptFailed": "The call transcript wasn't saved. Check the DSH connection.",
 +  "realtimeCallMinimize": "Back to conversation",
 +  "realtimeCallResume": "Return to realtime call",
++  "realtimeCallOverlayHint": "Drag to move; tap to return to the call",
 +  "realtimeCallConnectionFailed": "Couldn't connect to the real-time service. Check the network, WSS address and model.",
 +  "realtimeCallUnauthorized": "The real-time service rejected the API key. Check or replace it.",
 +  "realtimeCallConfiguration": "The real-time service rejected the configuration. Check the protocol settings.",
@@ -1181,7 +1196,7 @@ index a9ebc66b069bc1c40b2b3aa65029c27626e430da..aa45e40edce4d6b3e4703b7011c609e9
    "speechInsecure": "Service URL isn't HTTPS—won't send your key."
  }
 diff --git a/app/lib/l10n/parts/speech_zh.arb b/app/lib/l10n/parts/speech_zh.arb
-index bd358a09c58829c9c76374adf4a979fff0f26ea5..b7d7ef83960370cbc2c23e5da16b47c7ebb50ead 100644
+index bd358a09c58829c9c76374adf4a979fff0f26ea5..6de14abd953dd494d9d7b0d5d1fb1a3948d298e4 100644
 --- a/app/lib/l10n/parts/speech_zh.arb
 +++ b/app/lib/l10n/parts/speech_zh.arb
 @@ -113,6 +113,9 @@
@@ -1194,13 +1209,14 @@ index bd358a09c58829c9c76374adf4a979fff0f26ea5..b7d7ef83960370cbc2c23e5da16b47c7
    "speechBackdropTitle": "通话背景",
    "speechCallSettings": "通话设置",
    "speechCallPause": "停顿多久算说完",
-@@ -136,5 +139,16 @@
+@@ -136,5 +139,17 @@
    "speechCallVisualRing": "光环",
    "speechCallVisualMono": "细线",
    "speechCallVisualGlass": "光球",
 +  "realtimeCallTranscriptFailed": "通话记录未保存，请检查 DSH 连接。",
 +  "realtimeCallMinimize": "返回会话",
 +  "realtimeCallResume": "返回实时通话",
++  "realtimeCallOverlayHint": "拖动调整位置，点击返回通话",
 +  "realtimeCallConnectionFailed": "无法连接实时通话服务，请检查网络、WSS 地址和模型名。",
 +  "realtimeCallUnauthorized": "实时服务拒绝了 API Key，请检查或更换。",
 +  "realtimeCallConfiguration": "实时服务配置未被接受，请检查协议设置。",
@@ -1343,10 +1359,10 @@ index 0000000000000000000000000000000000000000..e31e8b546ecb3ac3424dd65b61c6dac3
 +}
 diff --git a/app/lib/speech/call/plugin_realtime.dart b/app/lib/speech/call/plugin_realtime.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..f8ef523fbbf59650663b026f18271726384ebe59
+index 0000000000000000000000000000000000000000..029bc2fac4ac5b96f91840a704dbb2c27d331802
 --- /dev/null
 +++ b/app/lib/speech/call/plugin_realtime.dart
-@@ -0,0 +1,435 @@
+@@ -0,0 +1,438 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:math' as math;
@@ -1734,11 +1750,14 @@ index 0000000000000000000000000000000000000000..f8ef523fbbf59650663b026f18271726
 +    await _pcmSub?.cancel();
 +    _pcmSub = null;
 +    await pcm.stop().catchError((_) {});
-+    await audio.stop();
-+    await session.end().catchError((_) {});
-+    await _eventSub?.cancel();
-+    _eventSub = null;
-+    if (!_events.isClosed) await _events.close();
++    try {
++      await audio.stop();
++    } finally {
++      await session.end().catchError((_) {});
++      await _eventSub?.cancel();
++      _eventSub = null;
++      if (!_events.isClosed) await _events.close();
++    }
 +  }
 +
 +  @override
@@ -2418,11 +2437,12 @@ index 0000000000000000000000000000000000000000..822889cc1e7e12261e77629038f14e81
 +}
 diff --git a/app/lib/ui/speech/realtime_call_overlay.dart b/app/lib/ui/speech/realtime_call_overlay.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..bd1894d3b653c94cf7078eac239d8a2a1bc4f580
+index 0000000000000000000000000000000000000000..98d6e7622c08f44d57f504d365d59aaf5b4718a6
 --- /dev/null
 +++ b/app/lib/ui/speech/realtime_call_overlay.dart
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,123 @@
 +import 'dart:async';
++import 'dart:math' as math;
 +
 +import 'package:flutter/material.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2431,118 +2451,115 @@ index 0000000000000000000000000000000000000000..bd1894d3b653c94cf7078eac239d8a2a
 +import '../../speech/call/active_realtime_call.dart';
 +import '../../speech/call/voice_call.dart';
 +import '../theme/app_icons.dart';
-+import 'speech_ui.dart';
 +import 'voice_call_page.dart';
 +
-+/// The in-app floating face of the same realtime call, never a second session.
-+class RealtimeCallOverlay extends ConsumerWidget {
++/// The draggable in-app face of the same realtime call, never a second session.
++class RealtimeCallOverlay extends ConsumerStatefulWidget {
 +  const RealtimeCallOverlay({super.key});
 +
 +  @override
-+  Widget build(BuildContext context, WidgetRef ref) {
-+    final active = ref.watch(activeRealtimeCallProvider);
-+    if (active == null || !active.minimized) return const SizedBox.shrink();
-+    return Positioned(
-+      top: 0,
-+      left: 12,
-+      right: 12,
-+      child: SafeArea(
-+        child: Padding(
-+          padding: const EdgeInsets.only(top: 8),
-+          child: Center(
-+            child: ConstrainedBox(
-+              constraints: const BoxConstraints(maxWidth: 440),
-+              child: AnimatedBuilder(animation: active.controller, builder: (context, _) => _card(context, active)),
-+            ),
-+          ),
-+        ),
-+      ),
-+    );
++  ConsumerState<RealtimeCallOverlay> createState() => _RealtimeCallOverlayState();
++}
++
++class _RealtimeCallOverlayState extends ConsumerState<RealtimeCallOverlay> {
++  static const _diameter = 56.0;
++  static const _gap = 8.0;
++
++  Offset? _offset;
++  bool _dragging = false;
++
++  Offset _clamp(Offset value, Offset minimum, Offset maximum) =>
++      Offset(value.dx.clamp(minimum.dx, maximum.dx), value.dy.clamp(minimum.dy, maximum.dy));
++
++  void _snap(Offset value, Offset minimum, Offset maximum) {
++    final offset = _clamp(value, minimum, maximum);
++    setState(() {
++      _dragging = false;
++      _offset = Offset(offset.dx < (minimum.dx + maximum.dx) / 2 ? minimum.dx : maximum.dx, offset.dy);
++    });
 +  }
 +
-+  Widget _card(BuildContext context, ActiveRealtimeCall active) {
-+    final controller = active.controller;
-+    final l10n = context.l10n;
-+    final colors = Theme.of(context).colorScheme;
-+    final ended = controller.phase == CallPhase.ended;
-+    final status = switch (controller.phase) {
-+      CallPhase.starting => l10n.speechCallStarting,
-+      CallPhase.listening => controller.muted ? l10n.speechCallMuted : l10n.speechCallListening,
-+      CallPhase.hearing => l10n.speechCallHearing,
-+      CallPhase.thinking => l10n.speechCallThinking,
-+      CallPhase.speaking => l10n.speechCallSpeaking,
-+      CallPhase.ended => controller.error == null ? l10n.speechCallEnded : speechErrorText(l10n, controller.error!),
-+    };
-+    final video = active.conversation.videoSource != null;
-+    return Semantics(
-+      button: !ended,
-+      label: l10n.realtimeCallResume,
-+      child: Material(
-+        elevation: 8,
-+        shadowColor: Colors.black26,
-+        color: colors.surface.withValues(alpha: 0.97),
-+        shape: RoundedRectangleBorder(
-+          borderRadius: BorderRadius.circular(24),
-+          side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.7)),
-+        ),
-+        clipBehavior: Clip.antiAlias,
-+        child: InkWell(
-+          key: const ValueKey('realtime-call-resume'),
-+          onTap: ended ? null : () => unawaited(openStoredVoiceCall(context, active)),
-+          child: Padding(
-+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-+            child: Row(
-+              children: [
-+                Container(
-+                  width: 40,
-+                  height: 40,
-+                  decoration: BoxDecoration(color: colors.primaryContainer, shape: BoxShape.circle),
-+                  child: Icon(
-+                    video ? AppIcons.camera : (controller.muted ? AppIcons.micMuted : AppIcons.voice),
-+                    size: 20,
-+                    color: colors.onPrimaryContainer,
-+                  ),
-+                ),
-+                const SizedBox(width: 10),
-+                Expanded(
-+                  child: Column(
-+                    mainAxisSize: MainAxisSize.min,
-+                    crossAxisAlignment: CrossAxisAlignment.start,
-+                    children: [
-+                      Text(
-+                        active.title,
-+                        maxLines: 1,
-+                        overflow: TextOverflow.ellipsis,
-+                        style: Theme.of(context).textTheme.titleSmall,
++  @override
++  Widget build(BuildContext context) {
++    final active = ref.watch(activeRealtimeCallProvider);
++    if (active == null || !active.minimized) return const SizedBox.shrink();
++    return Positioned.fill(
++      child: LayoutBuilder(
++        builder: (context, constraints) {
++          final size = constraints.biggest;
++          final padding = MediaQuery.paddingOf(context);
++          final minimum = Offset(padding.left + _gap, padding.top + _gap);
++          final maximum = Offset(
++            math.max(minimum.dx, size.width - padding.right - _diameter - _gap),
++            math.max(minimum.dy, size.height - padding.bottom - _diameter - _gap),
++          );
++          return AnimatedBuilder(
++            animation: active.controller,
++            builder: (context, _) {
++              if (active.controller.phase == CallPhase.ended) return const SizedBox.shrink();
++              final offset = _clamp(
++                _offset ?? Offset(maximum.dx, math.min(maximum.dy, minimum.dy + 72)),
++                minimum,
++                maximum,
++              );
++              final controller = active.controller;
++              final l10n = context.l10n;
++              final colors = Theme.of(context).colorScheme;
++              final video = active.conversation.videoSource != null;
++              return Stack(
++                children: [
++                  AnimatedPositioned(
++                    left: offset.dx,
++                    top: offset.dy,
++                    duration: _dragging ? Duration.zero : const Duration(milliseconds: 180),
++                    curve: Curves.easeOut,
++                    child: GestureDetector(
++                      behavior: HitTestBehavior.opaque,
++                      onPanStart: (_) => setState(() {
++                        _dragging = true;
++                        _offset = offset;
++                      }),
++                      onPanUpdate: (details) => setState(() {
++                        _offset = _clamp((_offset ?? offset) + details.delta, minimum, maximum);
++                      }),
++                      onPanEnd: (_) => _snap(_offset ?? offset, minimum, maximum),
++                      onPanCancel: () => _snap(_offset ?? offset, minimum, maximum),
++                      child: Semantics(
++                        button: true,
++                        label: l10n.realtimeCallResume,
++                        hint: l10n.realtimeCallOverlayHint,
++                        child: Material(
++                          elevation: 8,
++                          shadowColor: Colors.black26,
++                          color: colors.surface.withValues(alpha: 0.97),
++                          shape: CircleBorder(side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.7))),
++                          clipBehavior: Clip.antiAlias,
++                          child: Tooltip(
++                            message: l10n.realtimeCallResume,
++                            child: InkWell(
++                              key: const ValueKey('realtime-call-resume'),
++                              customBorder: const CircleBorder(),
++                              onTap: () => unawaited(openStoredVoiceCall(context, active)),
++                              child: SizedBox(
++                                width: _diameter,
++                                height: _diameter,
++                                child: Icon(
++                                  video ? AppIcons.camera : (controller.muted ? AppIcons.micMuted : AppIcons.voice),
++                                  size: 24,
++                                  color: colors.primary,
++                                ),
++                              ),
++                            ),
++                          ),
++                        ),
 +                      ),
-+                      const SizedBox(height: 2),
-+                      Text(
-+                        status,
-+                        maxLines: 1,
-+                        overflow: TextOverflow.ellipsis,
-+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-+                      ),
-+                    ],
++                    ),
 +                  ),
-+                ),
-+                IconButton(
-+                  key: const ValueKey('realtime-call-overlay-mute'),
-+                  tooltip: controller.muted ? l10n.speechCallUnmute : l10n.speechCallMute,
-+                  visualDensity: VisualDensity.compact,
-+                  onPressed: ended ? null : () => controller.setMuted(!controller.muted),
-+                  icon: Icon(controller.muted ? AppIcons.micMuted : AppIcons.voice, size: 20),
-+                ),
-+                IconButton(
-+                  key: const ValueKey('realtime-call-overlay-hangup'),
-+                  tooltip: l10n.speechCallHangUp,
-+                  visualDensity: VisualDensity.compact,
-+                  onPressed: ended ? null : controller.hangUp,
-+                  icon: Icon(AppIcons.hangUp, size: 20, color: colors.error),
-+                ),
-+              ],
-+            ),
-+          ),
-+        ),
++                ],
++              );
++            },
++          );
++        },
 +      ),
 +    );
 +  }
@@ -3620,10 +3637,10 @@ index 0000000000000000000000000000000000000000..6ed501a4c0e8334a288f500e71d112dc
 +}
 diff --git a/app/test/speech/plugin_realtime_test.dart b/app/test/speech/plugin_realtime_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..04759f5d1974a7c3a944e8ace0ddfc2ce65f428b
+index 0000000000000000000000000000000000000000..ffa68042b134c4ba1b64441d97ef0f48291435b6
 --- /dev/null
 +++ b/app/test/speech/plugin_realtime_test.dart
-@@ -0,0 +1,274 @@
+@@ -0,0 +1,287 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:typed_data';
@@ -3873,6 +3890,19 @@ index 0000000000000000000000000000000000000000..04759f5d1974a7c3a944e8ace0ddfc2c
 +    await rig.dispose();
 +  });
 +
++  test('local audio cleanup failure still releases the Host call and event stream', () async {
++    final rig = _Rig();
++    await rig.start();
++    rig.audio.stopFailure = StateError('audio cleanup failed');
++    await expectLater(rig.conversation.end(), throwsStateError);
++    expect(rig.session.calls, contains('end'));
++    expect(rig.pcm.stops, 1);
++    await expectLater(rig.conversation.events, emitsDone);
++    await rig.eventsSub.cancel();
++    await rig.audioSub.cancel();
++    await rig.pcm.dispose();
++  });
++
 +  test('host startup error is stable and never starts microphone capture', () async {
 +    final rig = _Rig();
 +    final starting = rig.conversation.start();
@@ -3896,6 +3926,114 @@ index 0000000000000000000000000000000000000000..04759f5d1974a7c3a944e8ace0ddfc2c
 +    await rig.eventsSub.cancel();
 +    await rig.audioSub.cancel();
 +    await rig.pcm.dispose();
++  });
++}
+diff --git a/app/test/speech/realtime_call_overlay_test.dart b/app/test/speech/realtime_call_overlay_test.dart
+new file mode 100644
+index 0000000000000000000000000000000000000000..b142181646cefa8af657604877ab284a25c9ba1b
+--- /dev/null
++++ b/app/test/speech/realtime_call_overlay_test.dart
+@@ -0,0 +1,102 @@
++import 'dart:async';
++import 'dart:typed_data';
++
++import 'package:dsh_app/l10n/gen/app_localizations.dart';
++import 'package:dsh_app/speech/call/active_realtime_call.dart';
++import 'package:dsh_app/speech/call/plugin_realtime.dart';
++import 'package:dsh_app/speech/call/voice_call.dart';
++import 'package:dsh_app/speech/speech_audio.dart';
++import 'package:dsh_app/ui/speech/realtime_call_overlay.dart';
++import 'package:dsh_app/voice/streaming_pcm.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import 'speech_fakes.dart';
++
++final class _Session implements DshGoRealtimeClient {
++  final controller = StreamController<DshGoRealtimeEvent>.broadcast();
++
++  @override
++  String get sessionId => 'session-1';
++  @override
++  Stream<DshGoRealtimeEvent> get events => controller.stream;
++  @override
++  bool sendAudio(Uint8List bytes) => true;
++  @override
++  bool setMuted(bool muted) => true;
++  @override
++  bool interrupt(String runId, String turnId, int playedAudioMs) => true;
++  @override
++  bool played(String runId, String turnId, String chunkId) => true;
++  @override
++  bool playedRun(String runId, String turnId) => true;
++  @override
++  Future<void> end() async {}
++}
++
++final class _Pcm implements StreamingPcmCapture {
++  @override
++  Stream<Uint8List> get frames => const Stream.empty();
++  @override
++  Stream<StreamingPcmReset> get resets => const Stream.empty();
++  @override
++  Future<void> start(StreamingPcmSource source) async {}
++  @override
++  Future<void> stop() async {}
++  @override
++  Future<void> dispose() async {}
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++
++  testWidgets('minimized call is a draggable ball that snaps to the nearest edge', (tester) async {
++    tester.view.physicalSize = const Size(400, 800);
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.resetPhysicalSize);
++    addTearDown(tester.view.resetDevicePixelRatio);
++    final session = _Session();
++    final conversation = PluginRealtimeConversation(session: session, audio: FakeAudio(), pcm: _Pcm());
++    final controller = VoiceCallController(
++      audio: FakeAudio(),
++      conversation: conversation,
++      choices: () async => (bargeIn: true, speaker: true, spokenHint: null, pause: CallPause.normal),
++    );
++    final container = ProviderContainer();
++    final notifier = container.read(activeRealtimeCallProvider.notifier);
++    notifier.start('Realtime', controller, conversation);
++    notifier.minimize(controller);
++    addTearDown(() async {
++      notifier.finish(controller);
++      container.dispose();
++      await session.controller.close();
++    });
++    await tester.pumpWidget(
++      UncontrolledProviderScope(
++        container: container,
++        child: MaterialApp(
++          localizationsDelegates: L10n.localizationsDelegates,
++          supportedLocales: L10n.supportedLocales,
++          locale: const Locale('zh'),
++          home: const Scaffold(body: Stack(children: [RealtimeCallOverlay()])),
++        ),
++      ),
++    );
++    await tester.pump();
++    final ball = find.byKey(const ValueKey('realtime-call-resume'));
++    expect(ball, findsOneWidget);
++    expect(tester.getSize(ball), const Size(56, 56));
++    expect(find.byKey(const ValueKey('realtime-call-overlay-mute')), findsNothing);
++    expect(find.byKey(const ValueKey('realtime-call-overlay-hangup')), findsNothing);
++    final before = tester.getTopLeft(ball);
++    expect(before.dx, greaterThan(300));
++    await tester.drag(ball, const Offset(-320, 200));
++    await tester.pumpAndSettle();
++    final after = tester.getTopLeft(ball);
++    expect(after.dx, 8);
++    expect(after.dy, greaterThan(before.dy));
++    expect(tester.getSize(ball), const Size(56, 56));
 +  });
 +}
 diff --git a/app/test/speech/realtime_transcript_test.dart b/app/test/speech/realtime_transcript_test.dart
@@ -4161,15 +4299,34 @@ index 0000000000000000000000000000000000000000..552f4489fe1ec1b8c9de32ef77c5a7cd
 +    conversation.dispose();
 +  });
 +}
+diff --git a/app/test/speech/speech_fakes.dart b/app/test/speech/speech_fakes.dart
+index 7e9ae22f83a471c37d71277877959aa098cd152f..754761a2468aa75a4b4ca86f74fe7a86ea0ec8b8 100644
+--- a/app/test/speech/speech_fakes.dart
++++ b/app/test/speech/speech_fakes.dart
+@@ -41,8 +41,13 @@ class FakeAudio extends SpeechAudio {
+   @override
+   Future<void> end(String id) async => calls.add('end:$id');
+ 
++  Object? stopFailure;
++
+   @override
+-  Future<void> stop() async => calls.add('stop');
++  Future<void> stop() async {
++    calls.add('stop');
++    if (stopFailure case final error?) throw error;
++  }
+ 
+   @override
+   Future<void> duck(String id, bool on) async => calls.add('duck:$id:$on');
 diff --git a/docs/architecture.md b/docs/architecture.md
-index cafa129a50b3cd8abd0bfa10538bc7ae7fd4ffa0..18c9597b7c20fcb5b85926bb961aee1a899eaccd 100644
+index cafa129a50b3cd8abd0bfa10538bc7ae7fd4ffa0..6bacb1550108842d47ce94a7866351128ff17177 100644
 --- a/docs/architecture.md
 +++ b/docs/architecture.md
 @@ -157,6 +157,7 @@ DeepSeek 对话导入由 `packages/dsh_client/lib/src/deepseek_import_api.dart`
     - **已登录设备**：`packages/dsh_client/lib/src/device_hub_api.dart` 通过 `deviceHub/list`、`deviceHub/requestLogout` 与 `deviceHub/presence` 读取设备、请求各凭据签发者注销和订阅在线状态；同一 API 经 HTTP 或 `RemoteTunnelCarrier` 传输。端点缺失或远程隧道明确返回 `METHOD_NOT_ALLOWED` 时隐藏设备能力，本机/直连的同码错误以及权限、临时错误保持可见；注销不乐观删除行，未知结果及响应过大均不自动重放。取消订阅直接关闭本次逻辑流，重连由调用方决定。
  6. **语音 / 媒体 & 本地引擎生命周期**：
     - 语音：`app/lib/ui/speech/` + `app/lib/ui/chat/voice/` → `app/lib/speech/` + `app/lib/voice/` + `app/lib/state/streaming_asr_state.dart` ↔ 原生 `dsh/voice`、`dsh/speech`（OHOS 另有 `dsh/streaming_asr`）与 Bridge `/dsh-go/v1/speech/{tts,asr}`。
-+   - 实时通话转写：声明 `realtime` 的原生插件经原插件 WS 提供 Host 全双工通话；App 复用原电话按钮、通话页和音频管线，不读取模型 Key，也不另建历史入口。挂断后插件在 Host 把最终用户／助手文本追加到同一 DSH Session，按 `callId + turn id` 去重，不触发新的模型生成；App 等 `recorded` / `recordFailure` 后才结束链路。旧 `DshClient.recordRealtimeTranscript` 专用请求仅为兼容保留，不是插件通话的写入路径。Android 可另外协商 H.264 摄像头／屏幕：只有协商成功才显示原通话页按钮，点击后才经 `dsh/realtime_video` 请求权限并采集，编码帧沿同一 WS 分片上行；挂断、切源和失败必须释放相机、投屏与前台服务。iOS、OHOS 和桌面没有该采集通道时保持纯音频。
++   - 实时通话转写：声明 `realtime` 的原生插件经原插件 WS 提供 Host 全双工通话；App 复用原电话按钮、通话页和音频管线，不读取模型 Key，也不另建历史入口。稳定完成的语音轮次实时追加到同一 DSH Session，挂断只补写遗漏；按 `callId + turn id` 去重，不触发新的模型生成，App 等 `recorded` / `recordFailure` 后才结束链路。最小化保留 App 级通话所有权和 Session follow，以可拖动、靠边吸附的悬浮球返回同一通话；active realtime 持有期间不因 DshGoStream `backgroundGrace` 到期被关闭，挂断释放后恢复原后台清理。旧 `DshClient.recordRealtimeTranscript` 专用请求仅为兼容保留，不是插件通话的写入路径。Android 可另外协商 H.264 摄像头／屏幕：只有协商成功才显示原通话页按钮，点击后才经 `dsh/realtime_video` 请求权限并采集，编码帧沿同一 WS 分片上行；挂断、切源和失败必须释放相机、投屏与前台服务。iOS、OHOS 和桌面没有该采集通道时保持纯音频。
     - 媒体生成：`runtime/media/dsh-media/` ↔ `app/lib/state/media_generation.dart`。
     - **本地引擎唯一事实源在原生层**（Android `RuntimeController.kt` / iOS `EngineChannel.swift` / OHOS `RuntimeController.ets`）；Dart `app/lib/runtime/runtime_state.dart` 仅镜像 `dsh/runtime/events`。Android 分层升级由 `RuntimeInstaller.kt` + `EngineUpgrade.kt`（`ENGINE_PATHS` 须与 `runtime/lib/rtbuild.py` 一致）事务替换引擎层并保留用户 `/root`。
     - Android 本机启动的 `dsh` shim 与 Direct 主进程 preload 在 CLI 读 profile 前共用 `runtime/boot/local-web.mjs`，仅向 profile 末尾补入缺失的官方执行主机套件；本机 overlay 的 bridge row 同时启用 `appExecHosts`。普通 web profile 保留已有套件顺序和其他字段；安全模式仍由官方初始化器重建隔离的救援 profile，再执行同一追加步骤。启动准备不受 boot cache 开关影响。
@@ -4259,7 +4416,7 @@ index 44a481c085225f2cfd5933430f171d43e6b9af61..4fcccd05523353f40fa3ccc15f2fa965
  
  - **Provider 契约**：
 diff --git a/packages/dsh_client/lib/src/dsh_go_api.dart b/packages/dsh_client/lib/src/dsh_go_api.dart
-index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..3ddcf713e9b6aa59fbc2068b02e1b452b249eefe 100644
+index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..5e25252ea1ad0234baa39a3724cc2fcbfc0d864a 100644
 --- a/packages/dsh_client/lib/src/dsh_go_api.dart
 +++ b/packages/dsh_client/lib/src/dsh_go_api.dart
 @@ -38,6 +38,8 @@ import 'errors.dart';
@@ -4283,7 +4440,21 @@ index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..3ddcf713e9b6aa59fbc2068b02e1b452
  
  /// Media types a clip may have.
  const dshGoAudioTypes = {'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/mp4', 'audio/aac'};
-@@ -1253,6 +1256,7 @@ class DshGoStream {
+@@ -1189,9 +1192,10 @@ class _Subscription {
+ /// - Connects (`hello`) on the first subscription; closes when the last one
+ ///   is cancelled.
+ /// - [background]: the socket closes (1000) after [backgroundGrace] (60 s)
+-///   unless [foreground] comes first. [foreground] reconnects and subscribes
+-///   again with each subscription's `rev`: the bridge answers `sync` or a
+-///   whole `data`, which is the catch-up.
++///   unless [foreground] comes first or an active realtime call owns the stream.
++///   Realtime keeps and, if needed, reconnects its socket until that call ends.
++/// - [foreground] reconnects and subscribes again with each subscription's
++///   `rev`: the bridge answers `sync` or a whole `data`, which is the catch-up.
+ /// - A dropped or silent socket (no frame for [silence], 60 s) reconnects
+ ///   with backoff 1, 2, 4, 8, 16, 30 … s while anything is subscribed.
+ /// - A `patch` on a base the app doesn't hold re-sends `sub` with the app's
+@@ -1253,6 +1257,7 @@ class DshGoStream {
    int _holds = 0;
    final _welcome = <Completer<String?>>[];
    final _pendings = <String, Completer<DshGoOutcome>>{};
@@ -4291,7 +4462,7 @@ index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..3ddcf713e9b6aa59fbc2068b02e1b452
  
    /// Results that came before their invoke's answer (kept 5 s, §4.7 乱序).
    final _early = <String, (DshGoOutcome, DateTime)>{};
-@@ -1265,6 +1269,44 @@ class DshGoStream {
+@@ -1265,6 +1270,45 @@ class DshGoStream {
  
    int get subscriptionCount => _subs.length;
  
@@ -4331,12 +4502,13 @@ index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..3ddcf713e9b6aa59fbc2068b02e1b452
 +      session._held = false;
 +      release();
 +    }
++    if (_inBackground) _scheduleBackgroundClose();
 +  }
 +
    /// Data of one panel or strip (`{pkg, id, scope}`). [rev] and [data] are
    /// what the app already holds (from a view read): the bridge answers
    /// `sync` when they are current. Cancelling unsubscribes.
-@@ -1452,6 +1494,17 @@ class DshGoStream {
+@@ -1452,6 +1496,17 @@ class DshGoStream {
      conn = null;
      _welcomed = false;
      negotiatedFeatures = const {};
@@ -4354,7 +4526,35 @@ index 3609dc890d8c0d9e13024aacc79bce7b8e9f0521..3ddcf713e9b6aa59fbc2068b02e1b452
      for (final sub in _microSubs.values) {
        sub.reset();
      }
-@@ -1674,6 +1727,10 @@ class DshGoStream {
+@@ -1493,7 +1548,9 @@ class DshGoStream {
+ 
+   void _scheduleBackgroundClose() {
+     _graceTimer?.cancel();
++    _graceTimer = null;
+     if (_closed || !_inBackground || _backgroundAt == null) return;
++    if (_realtime != null) return;
+     var deadline = _backgroundAt!.add(backgroundGrace);
+     if (_systemSelectionUntil case final until? when until.isAfter(deadline)) deadline = until;
+     final remaining = deadline.difference(DateTime.now());
+@@ -1551,7 +1608,7 @@ class DshGoStream {
+   }
+ 
+   void _ensureConnected() {
+-    if (_closed || _inBackground && _graceTimer == null) return;
++    if (_closed || (_inBackground && _graceTimer == null && _realtime == null)) return;
+     if (_link == DshGoLink.open || _link == DshGoLink.connecting) return;
+     _retryTimer?.cancel();
+     _retryTimer = null;
+@@ -1623,7 +1680,7 @@ class DshGoStream {
+       _setLink(DshGoLink.idle);
+       return;
+     }
+-    if (_inBackground && _graceTimer == null) {
++    if (_inBackground && _graceTimer == null && _realtime == null) {
+       _setLink(DshGoLink.background);
+       return;
+     }
+@@ -1674,6 +1731,10 @@ class DshGoStream {
      final map = asMap(tryDecodeJson(raw));
      if (map == null) return;
      final type = asString(map['t']);
@@ -4605,10 +4805,10 @@ index 5ed4b6a2d44fa9504a481c917c29983911ab6a5e..ee6c2881b2ff6ee870c32c4d4cffb8d9
    Future<void> cancel(String sessionId) async {
 diff --git a/packages/dsh_client/test/dsh_go_realtime_test.dart b/packages/dsh_client/test/dsh_go_realtime_test.dart
 new file mode 100644
-index 0000000000000000000000000000000000000000..61972c3f311cbc539f35e6806b9750e71c0a6442
+index 0000000000000000000000000000000000000000..20cf054c19073462abdb1f60c16594ac14782de4
 --- /dev/null
 +++ b/packages/dsh_client/test/dsh_go_realtime_test.dart
-@@ -0,0 +1,181 @@
+@@ -0,0 +1,206 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:typed_data';
@@ -4750,6 +4950,31 @@ index 0000000000000000000000000000000000000000..61972c3f311cbc539f35e6806b9750e7
 +    final ending = session.end();
 +    socket.receive({'t': 'realtime.closed'});
 +    await ending;
++  });
++
++  test('active realtime survives background grace and restores idle cleanup after hangup', () async {
++    final socket = _Socket();
++    final stream = DshGoStream(
++      () async => socket,
++      features: const ['realtime'],
++      backgroundGrace: const Duration(milliseconds: 20),
++      silence: const Duration(seconds: 5),
++    );
++    addTearDown(stream.close);
++    final session = await stream.startRealtime('voice', 's1');
++    final events = <DshGoRealtimeEvent>[];
++    final sub = session.events.listen(events.add);
++    stream.background();
++    await Future<void>.delayed(const Duration(milliseconds: 70));
++    expect(stream.link, DshGoLink.open);
++    expect(session.sendAudio(Uint8List(2)), isTrue);
++    expect(events, isEmpty);
++    final ending = session.end();
++    socket.receive({'t': 'realtime.closed'});
++    await ending;
++    await Future<void>.delayed(const Duration(milliseconds: 40));
++    expect(stream.link, isNot(DshGoLink.open));
++    await sub.cancel();
 +  });
 +
 +  test('hangup keeps the socket through recording and closes its event stream once', () async {
@@ -5240,10 +5465,10 @@ index 2f88b7aa7d28cd3167cc470a0b9d9317b3848208..684fcd89e12a393af4d64c4c8844f989
      for (const c of [...conns]) c.ws.close(1001, "bridge stopping");
 diff --git a/runtime/bridge/dsh-go-bridge/lib/realtime-transcripts.js b/runtime/bridge/dsh-go-bridge/lib/realtime-transcripts.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..8d1aecbb962b969145b619fe827a8b3dc7d131c9
+index 0000000000000000000000000000000000000000..9a3f056e9dc4063d827b85944bd36e7ce2f90c9c
 --- /dev/null
 +++ b/runtime/bridge/dsh-go-bridge/lib/realtime-transcripts.js
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,95 @@
 +import { CompanionError, fields, invalid } from './companion/schema.js';
 +import { contextId } from './companion/prompt-context.js';
 +
@@ -5274,6 +5499,11 @@ index 0000000000000000000000000000000000000000..8d1aecbb962b969145b619fe827a8b3d
 +  return [];
 +}));
 +
++const hasMissingRole = (request, turn, existing) => Boolean(
++  (turn.user.trim() && !existing.has(messageId(request.callId, turn.id, 'user')))
++  || (turn.assistant.trim() && !existing.has(messageId(request.callId, turn.id, 'assistant')))
++);
++
 +/** Records external speech in the original chat without invoking another model. */
 +export function createRealtimeTranscripts({ ctx }) {
 +  return {
@@ -5291,8 +5521,7 @@ index 0000000000000000000000000000000000000000..8d1aecbb962b969145b619fe827a8b3d
 +        throw new CompanionError(503, 'realtime-transcripts-unavailable', 'This engine cannot record realtime transcripts');
 +      }
 +      const existing = recordedIds(agent.session);
-+      const missing = request.turns.filter(turn => !existing.has(messageId(request.callId, turn.id, 'user'))
-+        && !existing.has(messageId(request.callId, turn.id, 'assistant')));
++      const missing = request.turns.filter(turn => hasMissingRole(request, turn, existing));
 +      if (missing.length === 0) return { ok: true, status: 'duplicate' };
 +      if (agent.status !== 'idle') throw new CompanionError(409, 'session-active', 'Session has active work');
 +      try {
@@ -5301,22 +5530,23 @@ index 0000000000000000000000000000000000000000..8d1aecbb962b969145b619fe827a8b3d
 +          if (!connected()) throw new CompanionError(409, 'realtime-transcript-dropped', 'Realtime transcript caller disconnected');
 +          const session = agent.session;
 +          const existing = recordedIds(session);
-+          const pending = missing.filter(turn => !existing.has(messageId(request.callId, turn.id, 'user'))
-+            && !existing.has(messageId(request.callId, turn.id, 'assistant')));
++          const pending = missing.filter(turn => hasMissingRole(request, turn, existing));
 +          if (pending.length === 0) return;
 +          const turn = ctx.get('agents').turnBoundaryOf(session).lastTurn;
 +          const step = 1;
 +          session.append('step/start', { turn, step });
 +          try {
 +            for (const item of pending) {
-+              if (item.user.trim()) session.append('user/message', {
-+                id: messageId(request.callId, item.id, 'user'), role: 'user',
-+                content: [{ type: 'text', text: item.user }], source: { kind: 'user', rpcId: request.callId },
++              const userId = messageId(request.callId, item.id, 'user');
++              const assistantId = messageId(request.callId, item.id, 'assistant');
++              if (item.user.trim() && !existing.has(userId)) session.append('user/message', {
++                id: userId, role: 'user',
++                content: [{ type: 'text', text: item.user }], source: { kind: 'user', rpcId: messageId(request.callId, item.id, 'user') },
 +              }, { surfaceOp: 'append' });
-+              if (item.assistant.trim()) session.append('assistant/message', {
++              if (item.assistant.trim() && !existing.has(assistantId)) session.append('assistant/message', {
 +                turn, step, stream: [], ...(item.cut ? { interrupted: true } : {}),
 +                message: {
-+                  id: messageId(request.callId, item.id, 'assistant'), role: 'assistant',
++                  id: assistantId, role: 'assistant',
 +                  content: [{ type: 'text', text: item.assistant }],
 +                  source: { kind: 'model', provider: request.source.provider, model: request.source.model },
 +                },
@@ -5975,10 +6205,10 @@ index 0000000000000000000000000000000000000000..bfd46b15a1b69d8a93339de338c69b12
 +});
 diff --git a/runtime/tests/realtime-transcripts.test.mjs b/runtime/tests/realtime-transcripts.test.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..b6e253ae32e5e566fbeee5f858bddc76b58311f7
+index 0000000000000000000000000000000000000000..6be757575bb1b37e1b24f9f9128e0a3c48bed3be
 --- /dev/null
 +++ b/runtime/tests/realtime-transcripts.test.mjs
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,95 @@
 +import assert from 'node:assert/strict';
 +import { test } from 'node:test';
 +import { createRealtimeTranscripts } from '../bridge/dsh-go-bridge/lib/realtime-transcripts.js';
@@ -6032,11 +6262,25 @@ index 0000000000000000000000000000000000000000..b6e253ae32e5e566fbeee5f858bddc76
 +  assert.equal(assistant.interrupted, true);
 +  assert.deepEqual(assistant.message.content, [{ type: 'text', text: '回答' }]);
 +  assert.deepEqual(assistant.message.source, { kind: 'model', provider: 'moss_live', model: 'moss-live-1.1' });
-+  assert.deepEqual(user.source, { kind: 'user', rpcId: 'call-1' });
++  assert.deepEqual(user.source, { kind: 'user', rpcId: 'realtime:call-1:turn-1:user' });
 +  assert.equal(f.prompts(), 0);
 +
 +  assert.deepEqual(await f.transcripts.append(request()), { ok: true, status: 'duplicate' });
 +  assert.equal(f.events.length, 6);
++});
++
++test('retry fills only missing roles and never replays one-sided turns', async () => {
++  const f = fixture();
++  await f.transcripts.append(request({ turns: [{ id: 'turn-1', user: '问题', assistant: '' }] }));
++  await f.transcripts.append(request());
++  assert.equal(f.events.filter(event => event.type === 'user/message').length, 1);
++  assert.equal(f.events.filter(event => event.type === 'assistant/message').length, 1);
++  const assistantOnly = request({
++    callId: 'call-2', turns: [{ id: 'turn-2', user: '', assistant: '独立回复' }],
++  });
++  assert.deepEqual(await f.transcripts.append(assistantOnly), { ok: true, status: 'appended' });
++  assert.deepEqual(await f.transcripts.append(assistantOnly), { ok: true, status: 'duplicate' });
++  assert.equal(f.events.filter(event => event.type === 'assistant/message').length, 2);
 +});
 +
 +test('empty or malformed external input is rejected before opening a turn', async () => {
